@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Você viu essa mulher? - Café Premium</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f8f8f8;
+        color: #333;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        flex: 1;
+      }
+
+      header {
+        text-align: center;
+        padding: 40px 20px 20px;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        color: #1d1d1b;
+        position: relative;
+        display: inline-block;
+      }
+
+      h1:after {
+        content: "";
+        position: absolute;
+        width: 60%;
+        height: 3px;
+        background: #bb956b;
+        bottom: -10px;
+        left: 20%;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: #5a5a58;
+        margin-bottom: 30px;
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      @media (min-width: 768px) {
+        .hero {
+          flex-direction: row;
+          align-items: flex-start;
+        }
+      }
+
+      .image-container {
+        flex: 1;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(29, 29, 27, 0.15);
+        border: 2px solid #bb956b;
+        transition: transform 0.3s ease;
+      }
+
+      .image-container:hover {
+        transform: translateY(-5px);
+      }
+
+      .image-container img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .content {
+        flex: 1;
+        padding: 20px;
+      }
+
+      .message {
+        background-color: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(29, 29, 27, 0.1);
+        margin-bottom: 30px;
+        border-left: 5px solid #bb956b;
+        position: relative;
+      }
+
+      .message:before {
+        content: "\f10d";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 2rem;
+        color: #bb956b;
+        opacity: 0.2;
+      }
+
+      .message p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        color: #333;
+        padding-left: 20px;
+      }
+
+      .signature {
+        font-style: italic;
+        text-align: right;
+        color: #bb956b;
+        font-weight: 600;
+        margin-top: 20px;
+        padding-right: 10px;
+      }
+
+      .coffee-details {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        margin: 40px 0;
+        gap: 20px;
+      }
+
+      .detail-card {
+        flex: 1;
+        min-width: 250px;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(29, 29, 27, 0.1);
+        transition: transform 0.3s ease;
+        border: 1px solid #e0e0e0;
+      }
+
+      .detail-card:hover {
+        transform: translateY(-5px);
+        border-color: #bb956b;
+      }
+
+      .detail-card i {
+        font-size: 2.5rem;
+        color: #bb956b;
+        margin-bottom: 15px;
+      }
+
+      .detail-card h3 {
+        color: #1d1d1b;
+        margin-bottom: 10px;
+      }
+
+      .detail-card p {
+        color: #5a5a58;
+      }
+
+      .cta-card {
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(29, 29, 27, 0.1);
+        margin: 40px 0;
+        border: 1px solid #e0e0e0;
+      }
+
+      .cta-card:hover {
+        border-color: #bb956b;
+      }
+
+      .cta-card h2 {
+        color: #1d1d1b;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 15px 35px;
+        background-color: #bb956b;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+        box-shadow: 0 4px 10px rgba(187, 149, 107, 0.4);
+      }
+
+      .cta-button:hover {
+        background-color: #a87f56;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(187, 149, 107, 0.5);
+      }
+
+      .qr-hint {
+        font-size: 0.9rem;
+        margin-top: 20px;
+        color: #bb956b;
+        font-style: italic;
+      }
+
+      footer {
+        text-align: center;
+        padding: 50px 0 40px;
+        background-color: #2c2c2c;
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .logo-placeholder {
+        width: 220px;
+        height: 90px;
+        margin: 0 auto 25px;
+        background-color: #3a3a3a;
+        border: 1px solid #555;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #bb956b;
+        font-style: italic;
+      }
+
+      .footer-text {
+        color: #bb956b;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin: 25px 0;
+      }
+
+      .social-icons a {
+        color: #bb956b;
+        font-size: 1.8rem;
+        transition: all 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        color: #f8f5f0;
+        transform: translateY(-5px);
+      }
+
+      .copyright {
+        margin-top: 25px;
+        color: #999;
+        font-size: 0.95rem;
+      }
+
+      .footer-divider {
+        width: 80%;
+        height: 1px;
+        background-color: #555;
+        margin: 20px auto;
+      }
+
+      .contact-info {
+        color: #aaa;
+        margin-top: 20px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Você viu essa mulher?</h1>
+        <p class="subtitle">
+          Descubra a história por trás de cada grão do seu café
+        </p>
+      </header>
+
+      <section class="hero">
+        <div class="image-container">
+          <!-- Imagem placeholder - substitua por uma foto real -->
+          <img
+            src="https://images.unsplash.com/photo-1595867818082-083862f3aaf4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=800&q=80"
+            alt="Mulher trabalhando na plantação de café"
+          />
+        </div>
+
+        <div class="content">
+          <div class="message">
+            <p>
+              Sim, estou aqui! Na nossa fazenda, cuidando com carinho de cada
+              grão que se tornará aquele café especial que você aprecia todas as
+              manhãs.
+            </p>
+
+            <p>
+              Acordo antes do amanhecer, percorro os campos ainda orvalhados e
+              seleciono apenas os melhores grãos, no ponto exato de maturação. É
+              um trabalho que exige paciência e dedicação, mas que me enche de
+              orgulho.
+            </p>
+
+            <p>
+              Este café que chega até você carrega não apenas aroma e sabor, mas
+              também histórias, tradição e o cuidado de muitas mãos que
+              trabalham para entregar o que há de melhor.
+            </p>
+
+            <p class="signature">- Maria, produtora de café</p>
+          </div>
+
+          <div class="coffee-details">
+            <div class="detail-card">
+              <i class="fas fa-seedling"></i>
+              <h3>Produção Sustentável</h3>
+              <p>Respeito ao meio ambiente e às pessoas</p>
+            </div>
+
+            <div class="detail-card">
+              <i class="fas fa-award"></i>
+              <h3>Qualidade Premium</h3>
+              <p>Grãos selecionados com rigoroso controle</p>
+            </div>
+
+            <div class="detail-card">
+              <i class="fas fa-heart"></i>
+              <h3>Feito com Amor</h3>
+              <p>Dedicação em cada etapa do processo</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-card">
+        <h2>Quer saber mais sobre nosso café especial?</h2>
+        <a href="https://sualandingpageexistente.com" class="cta-button"
+          >Conheça nossa história completa</a
+        >
+        <p class="qr-hint">
+          Você também pode escanear o QR code da embalagem para saber a origem
+          do seu café
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="logo-placeholder">SUA LOGO AQUI</div>
+        <p class="footer-text">
+          Levando o melhor café da fazenda diretamente para sua xícara
+        </p>
+
+        <div class="footer-divider"></div>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <div class="contact-info">
+          <p>contato@suamarca.com | (11) 99999-9999</p>
+          <p>São Paulo - Brasil</p>
+        </div>
+
+        <p class="copyright">
+          &copy; 2023 Sua Marca de Café Premium. Todos os direitos reservados.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
